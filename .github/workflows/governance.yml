@@ -19,7 +19,23 @@ jobs:
         run: tools/govctl check
       - name: Verify every detector still fires
         run: tools/selftest.py
+      # A force push or a new branch leaves github.event.before pointing at a commit that no longer
+      # exists, so the change is measured from where the branch left the default branch instead.
+      - name: Resolve the commit the change is measured from
+        id: base
+        env:
+          CANDIDATE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          base="$CANDIDATE"
+          if ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            base=$(git merge-base "origin/$DEFAULT_BRANCH" HEAD)
+            if [ "$base" = "$(git rev-parse HEAD)" ]; then
+              base=$(git rev-parse HEAD^)
+            fi
+          fi
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
       - name: Evaluate the changed files against the policies
-        run: tools/governance check --changed --base ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: tools/governance check --changed --base ${{ steps.base.outputs.sha }}
       - name: Classify the change and run the controls its risk level requires
-        run: tools/governance risk --changed --base ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: tools/governance risk --changed --base ${{ steps.base.outputs.sha }}
