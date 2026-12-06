@@ -47,8 +47,13 @@ Use [`java-react/`](./java-react/) as the reference implementation.
 
 `governance.md`, `dev-level.md`, `model-selection.md`, `security.md` and `architecture.md` are
 **generated** — do not edit them inside a stack folder. The first three are compiled from `core/rules/`;
-`security.md` and `architecture.md` are rendered from `policies/`, together with the matching
-GitHub Copilot instruction file under `<stack>/.github/instructions/`:
+`security.md` and `architecture.md` are rendered from `policies/`.
+
+The other agents get their own rendering, because none of them reads `.claude/rules/`. With
+`"adapters": ["copilot", "agents-md"]` in `govbuild.json`, every rule file except `model-selection.md`
+is rendered as a GitHub Copilot instruction file under `<stack>/.github/instructions/`, its `paths`
+becoming `applyTo`, and `CLAUDE.md` is rendered as `AGENTS.md` without its Claude Code commands. Edit
+`CLAUDE.md` and `.claude/rules/`, never the rendered files:
 
 ```bash
 tools/govctl build           # regenerate every stack

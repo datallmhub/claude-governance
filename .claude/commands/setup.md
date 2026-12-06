@@ -33,6 +33,7 @@ Once the user selects a stack (e.g. `java-react`):
    - `.claude/rules/` (entire folder)
    - `.claude/architecture/` (entire folder)
    - `.claude/commands/` (entire folder)
+   - `AGENTS.md` and `.github/instructions/` (entire folder): the same rules for GitHub Copilot and other agents
 3. Write the selected stack ID into `.claude-governance` at the project root (single line, no formatting)
 4. Confirm to the user:
    - Which files were copied
