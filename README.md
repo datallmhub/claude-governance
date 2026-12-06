@@ -1,5 +1,10 @@
 # agentgov
 
+[![npm](https://img.shields.io/npm/v/agentgov)](https://www.npmjs.com/package/agentgov)
+[![Governance](https://github.com/datallmhub/agentgov/actions/workflows/governance.yml/badge.svg)](https://github.com/datallmhub/agentgov/actions/workflows/governance.yml)
+[![CLI](https://github.com/datallmhub/agentgov/actions/workflows/cli.yml/badge.svg)](https://github.com/datallmhub/agentgov/actions/workflows/cli.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 Governance rules for AI coding agents, organized by tech stack: Claude Code, GitHub Copilot and
 every agent that reads `AGENTS.md`, from a single source.
 Rules load automatically on every session: no prompting required.
@@ -158,6 +163,17 @@ Generated files carry a header saying so. Edit the source — `policies/` or `co
 ./CLAUDE.local.md         ← personal overrides (gitignored)
 .claude/rules/*.md        ← scoped rules (loaded per file path)
 ```
+
+## Load order (GitHub Copilot)
+
+```
+~/.copilot/copilot-instructions.md       ← personal instructions (your machine)
+./AGENTS.md                              ← project context (generated from CLAUDE.md)
+.github/instructions/*.instructions.md   ← scoped rules (loaded when applyTo matches a file in use)
+```
+
+Copilot has no `CLAUDE.local.md`: personal overrides go in `~/.copilot/instructions/*.instructions.md`.
+The Copilot CLI and cloud agent also read `CLAUDE.md`, so they receive the project context twice.
 
 ---
 
