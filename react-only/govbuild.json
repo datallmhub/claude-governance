@@ -53,26 +53,8 @@
       "own": true
     }
   },
-  "adapters": {
-    "copilot": [
-      {
-        "from_policies": "security",
-        "title": "Security Rules — React / TypeScript",
-        "paths": [
-          "src/**/*.tsx",
-          "src/**/*.ts"
-        ],
-        "out": ".github/instructions/security.instructions.md"
-      },
-      {
-        "from_policies": "architecture",
-        "title": "Architecture Rules — React / TypeScript",
-        "paths": [
-          "src/**/*.tsx",
-          "src/**/*.ts"
-        ],
-        "out": ".github/instructions/architecture.instructions.md"
-      }
-    ]
-  }
+  "adapters": [
+    "copilot",
+    "agents-md"
+  ]
 }

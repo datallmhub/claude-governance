@@ -63,30 +63,8 @@
       "own": true
     }
   },
-  "adapters": {
-    "copilot": [
-      {
-        "from_policies": "security",
-        "title": "Security Rules — Java / Spring Boot + React",
-        "paths": [
-          "backend/src/**/*.java",
-          "frontend/src/**/*.ts",
-          "frontend/src/**/*.tsx",
-          "infra/**/*"
-        ],
-        "out": ".github/instructions/security.instructions.md"
-      },
-      {
-        "from_policies": "architecture",
-        "title": "Architecture Rules — Java / Spring Boot + React",
-        "paths": [
-          "backend/src/**/*.java",
-          "frontend/src/**/*.ts",
-          "frontend/src/**/*.tsx",
-          "infra/**/*"
-        ],
-        "out": ".github/instructions/architecture.instructions.md"
-      }
-    ]
-  }
+  "adapters": [
+    "copilot",
+    "agents-md"
+  ]
 }

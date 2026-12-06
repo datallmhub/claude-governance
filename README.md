@@ -91,6 +91,7 @@ claude --plugin-dir /path/to/claude-governance
 <stack>/
 ├── CLAUDE.md                    # Project context: always loaded
 ├── CLAUDE.local.md.example      # Personal overrides (copy locally, never commit)
+├── AGENTS.md                    # Generated from CLAUDE.md for Copilot, Codex, Cursor…
 ├── govbuild.json                # Which rules are generated, and with which stack wording
 ├── .claude/
 │   ├── settings.json            # SessionStart hook: injects rules at session start
@@ -108,7 +109,7 @@ claude --plugin-dir /path/to/claude-governance
 │       ├── overview.md          # System architecture + key decisions
 │       ├── api.md               # REST API contract
 │       └── data-model.md        # Database schema
-├── .github/instructions/        # Same policies, rendered for GitHub Copilot
+├── .github/instructions/        # Every rule file except model-selection, rendered for GitHub Copilot
 └── samples/                     # Code examples applying all the rules
 ```
 
