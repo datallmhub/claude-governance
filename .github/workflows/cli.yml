@@ -1,0 +1,25 @@
+name: CLI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["20", "22", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm test
+      - name: Verify the published package installs and runs
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          npm install --prefix "$RUNNER_TEMP/install" "$RUNNER_TEMP"/claude-governance-*.tgz
+          mkdir "$RUNNER_TEMP/project"
+          "$RUNNER_TEMP/install/node_modules/.bin/claude-gov" init "$RUNNER_TEMP/project" --stack java-react
+          "$RUNNER_TEMP/install/node_modules/.bin/claude-gov" update "$RUNNER_TEMP/project"

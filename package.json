@@ -1,0 +1,38 @@
+{
+  "name": "claude-governance",
+  "version": "0.1.0",
+  "description": "Governance rules for AI coding agents, per tech stack: Claude Code, GitHub Copilot and AGENTS.md from one source.",
+  "type": "module",
+  "bin": {
+    "claude-gov": "cli/claude-gov.mjs"
+  },
+  "files": [
+    "cli/*.mjs",
+    "*/govbuild.json",
+    "*/CLAUDE.md",
+    "*/CLAUDE.local.md.example",
+    "*/dev-level.md",
+    "*/.claude/rules/*.md",
+    "*/.claude/architecture/*.md",
+    "*/.claude/commands/*.md"
+  ],
+  "scripts": {
+    "test": "node --test cli/test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "claude-code",
+    "github-copilot",
+    "agents-md",
+    "governance",
+    "ai-coding"
+  ],
+  "homepage": "https://github.com/datallmhub/claude-governance",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/datallmhub/claude-governance.git"
+  },
+  "license": "MIT"
+}

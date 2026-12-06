@@ -53,12 +53,15 @@ The other agents get their own rendering, because none of them reads `.claude/ru
 `"adapters": ["copilot", "agents-md"]` in `govbuild.json`, every rule file except `model-selection.md`
 is rendered as a GitHub Copilot instruction file under `<stack>/.github/instructions/`, its `paths`
 becoming `applyTo`, and `CLAUDE.md` is rendered as `AGENTS.md` without its Claude Code commands. Edit
-`CLAUDE.md` and `.claude/rules/`, never the rendered files:
+`CLAUDE.md` and `.claude/rules/`, never the rendered files. The `claude-gov` CLI renders the same
+Copilot and `AGENTS.md` files inside a user's project with `cli/render.mjs`: a change to the rendering
+goes in both `tools/govctl.py` and `cli/render.mjs`.
 
 ```bash
 tools/govctl build           # regenerate every stack
 tools/govctl build --stack java-react
 tools/govctl check           # fail if a generated file was hand-edited (runs in CI)
+npm test                     # fail if the CLI no longer renders what tools/govctl renders (runs in CI)
 ```
 
 Stack-specific wording comes from the `vars` declared in `<stack>/govbuild.json`, and a stack
