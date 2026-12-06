@@ -23,7 +23,20 @@ Without structure, Claude Code generates inconsistent code, ignores your convent
 
 ## Installation
 
-**Via plugin marketplace (recommended):**
+**Via npm (Claude Code, GitHub Copilot and any agent reading `AGENTS.md`):**
+
+```bash
+npm install -g claude-governance     # Node.js 20+
+claude-gov init                      # pick your stack and tools: claude, copilot, agents
+claude-gov update                    # after editing CLAUDE.md or .claude/rules/, or upgrading
+```
+
+`init --stack java-react --tools claude,copilot` skips the prompts. `CLAUDE.md` and `.claude/rules/`
+stay the single source: `AGENTS.md` and `.github/instructions/` are rendered from them by
+`claude-gov update`, and the shared rules (governance, security, architecture…) are refreshed from
+the installed version. Files the project already has are never overwritten without `--force`.
+
+**Via plugin marketplace (Claude Code only):**
 
 ```bash
 /plugin marketplace add datallmhub/claude-governance

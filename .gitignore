@@ -1,1 +1,3 @@
 claude-config.code-workspace
+node_modules/
+*.tgz
