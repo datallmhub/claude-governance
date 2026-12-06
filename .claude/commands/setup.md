@@ -1,4 +1,4 @@
-Initialize claude-governance for the current project.
+Initialize agentgov for the current project.
 
 ## What this command does
 

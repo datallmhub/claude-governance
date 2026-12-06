@@ -19,7 +19,7 @@ jobs:
       - name: Verify the published package installs and runs
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
-          npm install --prefix "$RUNNER_TEMP/install" "$RUNNER_TEMP"/claude-governance-*.tgz
+          npm install --prefix "$RUNNER_TEMP/install" "$RUNNER_TEMP"/agentgov-*.tgz
           mkdir "$RUNNER_TEMP/project"
-          "$RUNNER_TEMP/install/node_modules/.bin/claude-gov" init "$RUNNER_TEMP/project" --stack java-react
-          "$RUNNER_TEMP/install/node_modules/.bin/claude-gov" update "$RUNNER_TEMP/project"
+          "$RUNNER_TEMP/install/node_modules/.bin/agentgov" init "$RUNNER_TEMP/project" --stack java-react
+          "$RUNNER_TEMP/install/node_modules/.bin/agentgov" update "$RUNNER_TEMP/project"

@@ -1,11 +1,11 @@
 {
-  "name": "claude-governance",
+  "name": "agentgov",
   "description": "Production-grade governance templates for Claude Code — rules, security, cost control, and dev-level adaptation, organized by tech stack.",
   "author": {
     "name": "datallmhub"
   },
-  "homepage": "https://github.com/datallmhub/claude-governance",
-  "repository": "https://github.com/datallmhub/claude-governance",
+  "homepage": "https://github.com/datallmhub/agentgov",
+  "repository": "https://github.com/datallmhub/agentgov",
   "license": "MIT",
   "commands": "./.claude/commands"
 }

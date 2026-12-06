@@ -1,4 +1,4 @@
-# [Project Name] — Claude Code Governance
+# [Project Name] — Agent Governance
 
 ## Project Overview
 

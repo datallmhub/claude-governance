@@ -1,4 +1,4 @@
-# [your-project] — Claude Code Governance
+# [your-project] — Agent Governance
 
 ## Project Context
 

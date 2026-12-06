@@ -1,4 +1,4 @@
-# TaskFlow — Claude Code Governance
+# TaskFlow — Agent Governance
 
 ## Project Context
 

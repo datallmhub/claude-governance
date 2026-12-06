@@ -7,12 +7,12 @@ PROJECT_DIR="${CLAUDE_PROJECT_DIR:-${CLAUDE_PROJECT_ROOT:-$(pwd)}}"
 GOVERNANCE_FILE="$PROJECT_DIR/.claude-governance"
 
 if ! command -v jq >/dev/null 2>&1; then
-  jq -cn '{"priority": "INFO", "message": "claude-governance: jq is required but not found. Install it with `brew install jq` or `apt-get install jq`."}'
+  jq -cn '{"priority": "INFO", "message": "agentgov: jq is required but not found. Install it with `brew install jq` or `apt-get install jq`."}'
   exit 0
 fi
 
 if [ ! -f "$GOVERNANCE_FILE" ]; then
-  jq -cn '{"priority": "INFO", "message": "claude-governance: no active stack found in this project. Run /setup to initialize governance for your stack."}'
+  jq -cn '{"priority": "INFO", "message": "agentgov: no active stack found in this project. Run /setup to initialize governance for your stack."}'
   exit 0
 fi
 
@@ -50,5 +50,5 @@ jq -cn \
   --arg commands "$COMMANDS" \
   '{
     priority: "IMPORTANT",
-    message: ("claude-governance active — stack: " + $stack + "\n\n" + $rules + "\n\n" + $commands)
+    message: ("agentgov active — stack: " + $stack + "\n\n" + $rules + "\n\n" + $commands)
   }'

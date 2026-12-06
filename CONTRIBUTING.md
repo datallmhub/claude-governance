@@ -1,8 +1,8 @@
-# Contributing to claude-governance
+# Contributing to agentgov
 
 ## What to contribute
 
-The most valuable contributions are **new stack templates** — each open issue labeled [`new-stack`](https://github.com/datallmhub/claude-governance/labels/new-stack) is a self-contained, well-scoped task.
+The most valuable contributions are **new stack templates** — each open issue labeled [`new-stack`](https://github.com/datallmhub/agentgov/labels/new-stack) is a self-contained, well-scoped task.
 
 Other welcome contributions:
 - Improvements to existing rule files (more precise rules, better examples)
@@ -53,7 +53,7 @@ The other agents get their own rendering, because none of them reads `.claude/ru
 `"adapters": ["copilot", "agents-md"]` in `govbuild.json`, every rule file except `model-selection.md`
 is rendered as a GitHub Copilot instruction file under `<stack>/.github/instructions/`, its `paths`
 becoming `applyTo`, and `CLAUDE.md` is rendered as `AGENTS.md` without its Claude Code commands. Edit
-`CLAUDE.md` and `.claude/rules/`, never the rendered files. The `claude-gov` CLI renders the same
+`CLAUDE.md` and `.claude/rules/`, never the rendered files. The `agentgov` CLI renders the same
 Copilot and `AGENTS.md` files inside a user's project with `cli/render.mjs`: a change to the rendering
 goes in both `tools/govctl.py` and `cli/render.mjs`.
 
@@ -183,4 +183,4 @@ public ResponseEntity<TaskResponse> create(@Valid @RequestBody CreateTaskRequest
 
 ## Questions
 
-Open a [GitHub Discussion](https://github.com/datallmhub/claude-governance/discussions) for questions about scope or approach before writing code.
+Open a [GitHub Discussion](https://github.com/datallmhub/agentgov/discussions) for questions about scope or approach before writing code.
