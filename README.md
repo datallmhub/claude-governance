@@ -1,7 +1,11 @@
-# Claude Code Governance Templates
+# agentgov
 
-Ready-to-use governance templates for Claude Code, organized by tech stack.
+Governance rules for AI coding agents, organized by tech stack: Claude Code, GitHub Copilot and
+every agent that reads `AGENTS.md`, from a single source.
 Rules load automatically on every session: no prompting required.
+
+> Formerly **claude-governance**. The project was renamed when it started serving other agents than
+> Claude Code; the old GitHub URLs redirect here.
 
 If this saves you time, consider giving it a ⭐: it helps others find the project.
 
@@ -11,7 +15,7 @@ If this saves you time, consider giving it a ⭐: it helps others find the proje
 
 ## Why this exists
 
-Without structure, Claude Code generates inconsistent code, ignores your conventions, and repeats the same mistakes across sessions. This project fixes that with a hierarchy of `CLAUDE.md` files that load automatically: no prompting required.
+Without structure, a coding agent generates inconsistent code, ignores your conventions, and repeats the same mistakes across sessions. This project fixes that with rule files written once and loaded automatically by each agent in the format it reads natively: no prompting required.
 
 **What you get:**
 - Consistent code that respects your architecture and naming conventions
@@ -21,26 +25,41 @@ Without structure, Claude Code generates inconsistent code, ignores your convent
 
 ---
 
+## Supported agents
+
+`CLAUDE.md` and `.claude/rules/` are the source. Each agent gets them in the format it loads on its own:
+
+| Agent | What it reads | Rules scoped by path | `--tools` |
+|---|---|---|---|
+| Claude Code | `CLAUDE.md`, `.claude/rules/*.md`, `.claude/commands/` | ✅ `paths` | `claude` |
+| GitHub Copilot: VS Code, CLI, cloud agent | `.github/instructions/*.instructions.md`, `AGENTS.md` | ✅ `applyTo` | `copilot` |
+| Codex, Cursor, Junie, Amp, OpenCode, Devin, Augment, Kilo… | `AGENTS.md` | — | `agents` |
+
+`AGENTS.md` carries the project context and the non-negotiables of `CLAUDE.md`. The path-scoped rule
+files are rendered for Claude Code and GitHub Copilot only, for now.
+
+---
+
 ## Installation
 
-**Via npm (Claude Code, GitHub Copilot and any agent reading `AGENTS.md`):**
+**Via npm (every agent):**
 
 ```bash
-npm install -g claude-governance     # Node.js 20+
-claude-gov init                      # pick your stack and tools: claude, copilot, agents
-claude-gov update                    # after editing CLAUDE.md or .claude/rules/, or upgrading
+npm install -g agentgov              # Node.js 20+
+agentgov init                        # pick your stack and tools: claude, copilot, agents
+agentgov update                      # after editing CLAUDE.md or .claude/rules/, or upgrading
 ```
 
 `init --stack java-react --tools claude,copilot` skips the prompts. `CLAUDE.md` and `.claude/rules/`
 stay the single source: `AGENTS.md` and `.github/instructions/` are rendered from them by
-`claude-gov update`, and the shared rules (governance, security, architecture…) are refreshed from
+`agentgov update`, and the shared rules (governance, security, architecture…) are refreshed from
 the installed version. Files the project already has are never overwritten without `--force`.
 
 **Via plugin marketplace (Claude Code only):**
 
 ```bash
-/plugin marketplace add datallmhub/claude-governance
-/plugin install claude-governance
+/plugin marketplace add datallmhub/agentgov
+/plugin install agentgov
 ```
 
 Then run `/setup` in any project: select your stack, governance files are copied automatically, and rules inject at every session start.
@@ -48,11 +67,11 @@ Then run `/setup` in any project: select your stack, governance files are copied
 **Local / development:**
 
 ```bash
-git clone https://github.com/datallmhub/claude-governance.git
-claude --plugin-dir /path/to/claude-governance
+git clone https://github.com/datallmhub/agentgov.git
+claude --plugin-dir /path/to/agentgov
 ```
 
-**Manual (no plugin):**
+**Manual (no npm, no plugin):**
 
 1. Copy the stack folder into your project root
 2. Update `CLAUDE.md` with your project name and stack versions
@@ -131,7 +150,7 @@ Generated files carry a header saying so. Edit the source — `policies/` or `co
 
 ---
 
-## Load order
+## Load order (Claude Code)
 
 ```
 ~/.claude/CLAUDE.md       ← personal preferences (your machine)
@@ -144,7 +163,7 @@ Generated files carry a header saying so. Edit the source — `policies/` or `co
 
 ## Security
 
-`security.md` loads on every file automatically. It enforces:
+`security.md` loads on every file automatically, in Claude Code and in GitHub Copilot. It enforces:
 
 - **No IDOR**: `public_id UUID` in all URLs, never internal sequential IDs
 - **No hardcoded secrets**: all credentials via environment variables
@@ -255,7 +274,7 @@ platform configuration is not owned by a change.
 
 ## Developer Experience Levels
 
-One setting in `dev-level.md`: Claude adapts its verbosity automatically.
+One setting in `dev-level.md`: the agent adapts its verbosity automatically.
 
 | Level | Behavior |
 |---|---|
@@ -270,7 +289,7 @@ One setting in `dev-level.md`: Claude adapts its verbosity automatically.
 
 **GovEval is to governance rules what unit tests are to code.**
 
-It does not test Claude in isolation. It tests Claude **as configured by this repo** — `CLAUDE.md` + `.claude/rules/` + dev-level + everything else loaded automatically.
+GovEval runs on Claude Code. It does not test Claude in isolation. It tests Claude **as configured by this repo** — `CLAUDE.md` + `.claude/rules/` + dev-level + everything else loaded automatically.
 
 The developer prompt never repeats the rules:
 
@@ -305,4 +324,4 @@ Requires `MISTRAL_API_KEY`. See [`java-react/tests/`](./java-react/tests/) for f
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full guide.
 
-Pick an open [`new-stack`](https://github.com/datallmhub/claude-governance/labels/new-stack) issue: each one is a self-contained task with clear acceptance criteria.
+Pick an open [`new-stack`](https://github.com/datallmhub/agentgov/labels/new-stack) issue: each one is a self-contained task with clear acceptance criteria.

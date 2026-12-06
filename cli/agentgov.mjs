@@ -9,7 +9,7 @@ import { CLAUDE_ONLY_RULES, renderAgentsMd, renderCopilotInstructions } from './
 
 const PACKAGE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { version: VERSION } = JSON.parse(readFileSync(join(PACKAGE_ROOT, 'package.json'), 'utf8'));
-const GENERATOR = 'claude-gov';
+const GENERATOR = 'agentgov';
 const STATE_FILE = join('.claude', 'governance.json');
 // Read by the SessionStart hook of the Claude Code plugin to name the active stack.
 const PLUGIN_MARKER_FILE = '.claude-governance';
@@ -22,13 +22,13 @@ const SOURCE_DIRS = [join('.claude', 'rules'), join('.claude', 'architecture')];
 const SOURCE_FILES = ['CLAUDE.md', 'CLAUDE.local.md.example', 'dev-level.md'];
 const CLAUDE_DIRS = [join('.claude', 'commands')];
 
-const USAGE = `claude-gov ${VERSION}
+const USAGE = `agentgov ${VERSION}
 
 Usage:
-  claude-gov list                                   List the available stacks and tools
-  claude-gov init [dir] [--stack <id>] [--tools <a,b>] [--force]
+  agentgov list                                     List the available stacks and tools
+  agentgov init [dir] [--stack <id>] [--tools <a,b>] [--force]
                                                     Install a stack's governance into a project
-  claude-gov update [dir]                           Refresh the managed rules and re-render the
+  agentgov update [dir]                             Refresh the managed rules and re-render the
                                                     Copilot and AGENTS.md files from your sources
 
 Tools: ${Object.keys(TOOLS).join(', ')} (default: all)`;
@@ -135,7 +135,7 @@ function ensureGitignored(target, entry, report) {
 function readState(target) {
   const path = join(target, STATE_FILE);
   if (!existsSync(path)) {
-    throw new CliError(`no governance installed in ${target}: run \`claude-gov init\` first`);
+    throw new CliError(`no governance installed in ${target}: run \`agentgov init\` first`);
   }
   return JSON.parse(readFileSync(path, 'utf8'));
 }
@@ -188,7 +188,7 @@ async function chooseTools(given) {
 async function init(target, options) {
   if (existsSync(join(target, STATE_FILE)) && !options.force) {
     const { stack } = readState(target);
-    throw new CliError(`already initialized with stack '${stack}': run \`claude-gov update\`, or init --force to reinstall`);
+    throw new CliError(`already initialized with stack '${stack}': run \`agentgov update\`, or init --force to reinstall`);
   }
   const stack = await chooseStack(options.stack);
   const tools = await chooseTools(options.tools);
@@ -208,12 +208,12 @@ async function init(target, options) {
 
   console.log(report.join('\n'));
   console.log(`
-claude-governance ${VERSION} installed: stack ${stack}, tools ${tools.join(', ')}.
+agentgov ${VERSION} installed: stack ${stack}, tools ${tools.join(', ')}.
 
 Next:
   1. Fill in CLAUDE.md and .claude/architecture/ for your project.
   2. Copy CLAUDE.local.md.example to CLAUDE.local.md for personal overrides (it is git-ignored).
-  3. Edit CLAUDE.md and .claude/rules/, then run \`claude-gov update\`: AGENTS.md and
+  3. Edit CLAUDE.md and .claude/rules/, then run \`agentgov update\`: AGENTS.md and
      .github/instructions/ are rendered from them and must not be edited by hand.`);
 }
 
