@@ -4,7 +4,8 @@ import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { CLAUDE_ONLY_RULES, renderAgentsMd, renderCopilotInstructions } from '../render.mjs';
+import { PROFILES } from '../profiles.mjs';
+import { CLAUDE_ONLY_RULES, renderAgentsMd, renderRule } from '../render.mjs';
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '..', '..', '..');
 const STACKS = readdirSync(ROOT).filter((name) => existsSync(join(ROOT, name, 'govbuild.json')));
@@ -18,8 +19,8 @@ for (const stack of STACKS) {
     for (const name of rules) {
       const expected = readFileSync(
         join(ROOT, stack, '.github', 'instructions', name.replace(/\.md$/, '.instructions.md')), 'utf8');
-      const rendered = renderCopilotInstructions(
-        readFileSync(join(rulesDir, name), 'utf8'), `${stack}/.claude/rules/${name}`, 'tools/govctl');
+      const rendered = renderRule(readFileSync(join(rulesDir, name), 'utf8'),
+        `${stack}/.claude/rules/${name}`, 'tools/govctl', PROFILES.copilot.rules.frontmatter);
       assert.equal(rendered, expected, name);
     }
   });
