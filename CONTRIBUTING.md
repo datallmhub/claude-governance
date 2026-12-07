@@ -6,6 +6,7 @@ The most valuable contributions are **new stack templates** — each open issue 
 
 Other welcome contributions:
 - Improvements to existing rule files (more precise rules, better examples)
+- Support for another coding agent ([`new-agent`](https://github.com/datallmhub/agentgov/labels/new-agent) issues)
 - New GovEval test scenarios
 - Bug fixes in `hooks/` or `.claude/commands/`
 
@@ -54,8 +55,8 @@ The other agents get their own rendering, because none of them reads `.claude/ru
 is rendered as a GitHub Copilot instruction file under `<stack>/.github/instructions/`, its `paths`
 becoming `applyTo`, and `CLAUDE.md` is rendered as `AGENTS.md` without its Claude Code commands. Edit
 `CLAUDE.md` and `.claude/rules/`, never the rendered files. The `agentgov` CLI renders the same
-Copilot and `AGENTS.md` files inside a user's project with `cli/render.mjs`: a change to the rendering
-goes in both `tools/govctl.py` and `cli/render.mjs`.
+Copilot and `AGENTS.md` files inside a user's project, through the profiles of `cli/profiles.mjs`: a
+change to either rendering goes in both `tools/govctl.py` and the CLI.
 
 ```bash
 tools/govctl build           # regenerate every stack
@@ -67,6 +68,30 @@ npm test                     # fail if the CLI no longer renders what tools/govc
 Stack-specific wording comes from the `vars` declared in `<stack>/govbuild.json`, and a stack
 needing a whole section rewritten declares an `overlay` file whose `##` sections replace the core's.
 Adding a rule that applies everywhere means editing `core/rules/`, then running `tools/govctl build`.
+
+### Adding an agent
+
+The CLI renders the rules for an agent from its profile in [`cli/profiles.mjs`](./cli/profiles.mjs).
+An agent that scopes rules by file path gets one file per rule, with the frontmatter it reads:
+
+```js
+cline: {
+  description: 'Cline: .clinerules/*.md',
+  rules: {
+    dir: '.clinerules',
+    extension: '.md',
+    // paths is the rule's glob list, empty when the rule applies everywhere
+    frontmatter: (paths) => (paths.length ? `paths:\n${paths.map((p) => `  - ${JSON.stringify(p)}`).join('\n')}` : null),
+  },
+},
+```
+
+`frontmatter` returns the YAML lines without the `---` fences, or `null` for no frontmatter. An agent
+that reads a single file instead declares `file: { path, render(claudeMd, generator) }`, like
+`agents`. `cli/test/profiles.test.mjs` checks every profile: it installs a stack with it, compares
+each rendered file with the profile's frontmatter and runs `update` after a rule is deleted. Add the
+agent to the **Supported agents** table of the README, and check in the agent itself that a scoped
+rule loads on a matching file.
 
 ### Adding or changing a policy
 
