@@ -144,8 +144,12 @@ function parseTools(value) {
   if (unknown.length || !tools.length) {
     throw new CliError(`unknown tool(s) ${unknown.join(', ') || '(none)'}: choose from ${Object.keys(PROFILES).join(', ')}`);
   }
-  return [...new Set(tools)];
+    const unique = [...new Set(tools)];
+  // Gemini CLI reads GEMINI.md, which imports AGENTS.md, so it needs the agents profile too.
+  if (unique.includes('gemini') && !unique.includes('agents')) unique.push('agents');
+  return unique;
 }
+
 
 async function ask(question) {
   const rl = createInterface({ input: process.stdin, output: process.stdout });
